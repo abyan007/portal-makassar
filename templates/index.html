@@ -8,7 +8,7 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
         body { background-color: #f8fafc; color: #1e293b; line-height: 1.5; }
 
-        
+        /* Top Bar Merah Khas Pemkot Makassar */
         .top-bar {
             background-color: #c8102e;
             color: #ffffff;
@@ -26,7 +26,7 @@
             gap: 0.5rem;
         }
 
-        
+        /* Navbar Putih Bersih */
         .navbar {
             background-color: #ffffff;
             border-bottom: 1px solid #e2e8f0;
@@ -51,7 +51,7 @@
             color: #64748b;
         }
 
-        
+        /* Hero Section */
         .hero {
             text-align: center;
             padding: 2.25rem 1rem 1.25rem;
@@ -72,14 +72,128 @@
             letter-spacing: -0.02em;
         }
 
-        
         .container {
             max-width: 1260px;
             margin: 0 auto 3rem;
             padding: 0 1.25rem;
         }
 
-        
+        /* Search Box & Most Popular Dropdown (Story 2: PM-12 & PM-14) */
+        .search-wrapper {
+            position: relative;
+            max-width: 720px;
+            margin: 0 auto 1.35rem;
+        }
+        .search-input-box {
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 0.55rem 1.15rem;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .search-input-box:focus-within {
+            border-color: #c8102e;
+            box-shadow: 0 4px 16px rgba(200, 16, 46, 0.14);
+        }
+        .search-icon {
+            color: #64748b;
+            font-size: 1rem;
+            margin-right: 0.65rem;
+            user-select: none;
+        }
+        .search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 0.95rem;
+            color: #0f172a;
+            background: transparent;
+        }
+        .search-input::placeholder {
+            color: #94a3b8;
+        }
+        .clear-search-btn {
+            display: none;
+            border: none;
+            background: #f1f5f9;
+            color: #475569;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            margin-left: 0.5rem;
+        }
+        .clear-search-btn:hover {
+            background: #fee2e2;
+            color: #c8102e;
+        }
+        .clear-search-btn.visible {
+            display: inline-flex;
+        }
+
+        /* Dropdown Most Popular */
+        .popular-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 0.5rem);
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+            padding: 0.85rem;
+            z-index: 50;
+        }
+        .popular-dropdown.open {
+            display: block;
+        }
+        .popular-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #c8102e;
+            padding: 0 0.5rem 0.5rem;
+            border-bottom: 1px solid #f1f5f9;
+            margin-bottom: 0.4rem;
+        }
+        .popular-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            padding: 0.55rem 0.65rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.12s ease;
+            gap: 0.75rem;
+        }
+        .popular-item:hover {
+            background: #fff5f5;
+        }
+        .popular-item-name {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .popular-item-cat {
+            font-size: 0.74rem;
+            color: #64748b;
+            white-space: nowrap;
+        }
+
+        /* Filter Section (Story 1) */
         .filter-box {
             background: #ffffff;
             padding: 1.25rem 1.35rem;
@@ -101,8 +215,6 @@
             font-weight: 700;
             color: #1e293b;
         }
-
-        
         .category-list {
             display: flex;
             flex-wrap: wrap;
@@ -126,8 +238,6 @@
             color: #c8102e;
             background: #fff5f5;
         }
-
-        
         .cat-btn.active {
             background: #c8102e;
             color: #ffffff;
@@ -135,8 +245,6 @@
             font-weight: 600;
             box-shadow: 0 2px 6px rgba(200, 16, 46, 0.28);
         }
-
-        
         .btn-reset {
             text-decoration: none;
             font-size: 0.82rem;
@@ -158,7 +266,7 @@
             color: #475569;
         }
 
-        
+        /* Grid Kartu Layanan */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -218,6 +326,43 @@
             color: #c8102e;
             text-decoration: none;
         }
+
+        /* Empty State (Story 2: PM-13) */
+        .empty-state {
+            display: none;
+            text-align: center;
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 3rem 1.5rem;
+        }
+        .empty-state.visible {
+            display: block;
+        }
+        .empty-state h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.4rem;
+        }
+        .empty-state p {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 1.1rem;
+        }
+        .empty-reset-btn {
+            background: #c8102e;
+            color: #ffffff;
+            border: none;
+            padding: 0.55rem 1.1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .empty-reset-btn:hover {
+            background: #a50d26;
+        }
     </style>
 </head>
 <body>
@@ -243,6 +388,33 @@
     </section>
 
     <main class="container">
+        <!-- Kotak Pencarian Instan & Most Popular (Story 2) -->
+        <div class="search-wrapper" id="searchWrapper">
+            <div class="search-input-box">
+                <span class="search-icon">🔍</span>
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="search-input"
+                    value="{{ search_query }}"
+                    placeholder="Cari layanan publik (contoh: KTP, polusi, bansos, lampu jalan mati)..."
+                    autocomplete="off"
+                >
+                <button type="button" id="clearSearchBtn" class="clear-search-btn" title="Hapus kata kunci">✕</button>
+            </div>
+
+            <div class="popular-dropdown" id="popularDropdown">
+                <div class="popular-title">★ Most Popular</div>
+                {% for pop in popular_services %}
+                    <button type="button" class="popular-item" data-service-name="{{ pop.name }}">
+                        <span class="popular-item-name">{{ pop.name }}</span>
+                        <span class="popular-item-cat">{{ pop.category }}</span>
+                    </button>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Filter Kategori (Story 1) -->
         <section class="filter-box">
             <div class="filter-header">
                 <h2>Filter Berdasarkan Kategori</h2>
@@ -264,18 +436,22 @@
             </div>
         </section>
 
-        <div class="status-bar">
-            Menampilkan <strong>{{ services|length }}</strong> layanan
+        <div class="status-bar" id="statusBar">
+            Menampilkan <strong id="visibleCount">{{ services|length }}</strong> layanan
             {% if selected_category %}
                 pada kategori <strong>"{{ selected_category }}"</strong>
             {% else %}
                 dari seluruh kategori
             {% endif %}
+            <span id="keywordIndicator"></span>
         </div>
 
-        <section class="grid">
+        <!-- Grid Kartu Layanan (Pencarian hanya berdasarkan judul & kata kunci) -->
+        <section class="grid" id="servicesGrid">
             {% for service in services %}
-                <article class="card">
+                <article class="card service-card"
+                         data-name="{{ service.name }}"
+                         data-keywords="{{ service.keywords }}">
                     <div>
                         <span class="badge">{{ service.category }}</span>
                         <h3>{{ service.name }}</h3>
@@ -288,6 +464,117 @@
                 </article>
             {% endfor %}
         </section>
+
+        <!-- Empty State (PM-13) -->
+        <div class="empty-state {% if services|length == 0 %}visible{% endif %}" id="emptyState">
+            <h3>Layanan tidak ditemukan</h3>
+            <p id="emptyMessage">Tidak ada layanan publik yang sesuai dengan kata kunci pencarian Anda.</p>
+            <button type="button" class="empty-reset-btn" id="emptyResetBtn">Reset Pencarian</button>
+        </div>
     </main>
+
+    <script>
+        const searchInput = document.getElementById("searchInput");
+        const clearSearchBtn = document.getElementById("clearSearchBtn");
+        const popularDropdown = document.getElementById("popularDropdown");
+        const searchWrapper = document.getElementById("searchWrapper");
+        const serviceCards = Array.from(document.querySelectorAll(".service-card"));
+        const visibleCountEl = document.getElementById("visibleCount");
+        const keywordIndicator = document.getElementById("keywordIndicator");
+        const emptyState = document.getElementById("emptyState");
+        const emptyMessage = document.getElementById("emptyMessage");
+        const emptyResetBtn = document.getElementById("emptyResetBtn");
+
+        function matchesWordPrefix(terms, query) {
+            if (!query) return true;
+            const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const regex = new RegExp(`(?:^|[\\s,/+()-])${escaped}`, "i");
+            return terms.some((term) => regex.test(term));
+        }
+
+        function updateSearchResults() {
+            const rawQuery = searchInput.value;
+            const query = rawQuery.trim();
+
+            if (rawQuery.length > 0) {
+                clearSearchBtn.classList.add("visible");
+                popularDropdown.classList.remove("open");
+            } else {
+                clearSearchBtn.classList.remove("visible");
+            }
+
+            let matchCount = 0;
+            serviceCards.forEach((card) => {
+                const serviceName = card.getAttribute("data-name") || "";
+                const rawKeywords = card.getAttribute("data-keywords") || "";
+                const terms = [
+                    serviceName,
+                    ...rawKeywords.split(",").map((kw) => kw.trim()).filter(Boolean)
+                ];
+
+                const isMatch = matchesWordPrefix(terms, query);
+                card.style.display = isMatch ? "flex" : "none";
+                if (isMatch) matchCount++;
+            });
+
+            visibleCountEl.textContent = matchCount;
+
+            if (query !== "") {
+                keywordIndicator.innerHTML = ` untuk kata kunci <strong>"${query}"</strong>`;
+            } else {
+                keywordIndicator.innerHTML = "";
+            }
+
+            if (matchCount === 0) {
+                emptyState.classList.add("visible");
+                emptyMessage.textContent = `Tidak ada layanan publik yang sesuai dengan kata kunci "${query}".`;
+            } else {
+                emptyState.classList.remove("visible");
+            }
+        }
+
+        searchInput.addEventListener("focus", () => {
+            if (searchInput.value.trim() === "") {
+                popularDropdown.classList.add("open");
+            }
+        });
+
+        searchInput.addEventListener("input", () => {
+            updateSearchResults();
+            if (searchInput.value.trim() === "" && document.activeElement === searchInput) {
+                popularDropdown.classList.add("open");
+            }
+        });
+
+        document.querySelectorAll(".popular-item").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                searchInput.value = btn.getAttribute("data-service-name");
+                popularDropdown.classList.remove("open");
+                updateSearchResults();
+            });
+        });
+
+        function clearSearch() {
+            searchInput.value = "";
+            updateSearchResults();
+            searchInput.focus();
+            popularDropdown.classList.add("open");
+        }
+
+        clearSearchBtn.addEventListener("click", clearSearch);
+        emptyResetBtn.addEventListener("click", () => {
+            searchInput.value = "";
+            popularDropdown.classList.remove("open");
+            updateSearchResults();
+        });
+
+        document.addEventListener("click", (event) => {
+            if (!searchWrapper.contains(event.target)) {
+                popularDropdown.classList.remove("open");
+            }
+        });
+
+        updateSearchResults();
+    </script>
 </body>
 </html>
