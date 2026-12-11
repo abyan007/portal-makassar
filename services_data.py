@@ -10,7 +10,7 @@ CATEGORIES = [
 ]
 
 SERVICES = [
-    # 1. Kependudukan & Catatan Sipil (3 layanan)
+    
     {
         "id": 1,
         "name": "Penerbitan e-KTP & Kartu Keluarga",
@@ -33,7 +33,7 @@ SERVICES = [
         "description": "Administrasi perpindahan domisili warga masuk maupun keluar wilayah Kota Makassar.",
     },
 
-    # 2. Kesehatan (3 layanan)
+    
     {
         "id": 4,
         "name": "Layanan Home Care Dottoro'ta",
@@ -56,7 +56,7 @@ SERVICES = [
         "description": "Reservasi jadwal pemeriksaan rawat jalan di seluruh Puskesmas se-Kota Makassar.",
     },
 
-    # 3. Pendidikan (3 layanan)
+    
     {
         "id": 7,
         "name": "PPDB Online SD & SMP Negeri",
@@ -79,7 +79,7 @@ SERVICES = [
         "description": "Pengesahan dokumen kelulusan jenjang pendidikan dasar dan menengah.",
     },
 
-    # 4. Perizinan & Usaha (4 layanan)
+    
     {
         "id": 10,
         "name": "Penerbitan Nomor Induk Berusaha (NIB)",
@@ -109,7 +109,7 @@ SERVICES = [
         "description": "Pengecekan tagihan dan cetak salinan SPPT Pajak Bumi dan Bangunan Perkotaan.",
     },
 
-    # 5. Transportasi & Infrastruktur (3 layanan)
+    
     {
         "id": 14,
         "name": "Informasi Trayek Angkutan Kota",
@@ -132,7 +132,7 @@ SERVICES = [
         "description": "Layanan perbaikan lampu jalan padam dan pemasangan titik penerangan baru.",
     },
 
-    # 6. Sosial & Pengaduan Warga (3 layanan)
+    
     {
         "id": 17,
         "name": "Kanal Pengaduan Warga Makassar",
