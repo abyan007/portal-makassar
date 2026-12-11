@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Makassar - Direktori Layanan Publik</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: #f8fafc; color: #1e293b; line-height: 1.5; }
+
+        
+        .top-bar {
+            background-color: #c8102e;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.45rem 1.5rem;
+        }
+        .top-bar-inner {
+            max-width: 1260px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        
+        .navbar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+        }
+        .navbar-inner {
+            max-width: 1260px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+        }
+        .brand-subtitle {
+            font-size: 0.78rem;
+            color: #64748b;
+        }
+
+        
+        .hero {
+            text-align: center;
+            padding: 2.25rem 1rem 1.25rem;
+        }
+        .hero-eyebrow {
+            display: inline-block;
+            color: #c8102e;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.35rem;
+        }
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+        }
+
+        
+        .container {
+            max-width: 1260px;
+            margin: 0 auto 3rem;
+            padding: 0 1.25rem;
+        }
+
+        
+        .filter-box {
+            background: #ffffff;
+            padding: 1.25rem 1.35rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            margin-bottom: 1.5rem;
+        }
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.9rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .filter-header h2 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        
+        .category-list {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .cat-btn {
+            text-decoration: none;
+            padding: 0.45rem 0.78rem;
+            border-radius: 999px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            border: 1.5px solid #cbd5e1;
+            color: #334155;
+            background: #ffffff;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+        .cat-btn:hover {
+            border-color: #c8102e;
+            color: #c8102e;
+            background: #fff5f5;
+        }
+
+        
+        .cat-btn.active {
+            background: #c8102e;
+            color: #ffffff;
+            border-color: #c8102e;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(200, 16, 46, 0.28);
+        }
+
+        
+        .btn-reset {
+            text-decoration: none;
+            font-size: 0.82rem;
+            color: #c8102e;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 0.35rem 0.85rem;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.15s ease;
+        }
+        .btn-reset:hover {
+            background: #fee2e2;
+        }
+
+        .status-bar {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.15rem;
+        }
+        .card {
+            background: #ffffff;
+            padding: 1.35rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: #fda4af;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+        }
+        .badge {
+            display: inline-block;
+            background: #fef2f2;
+            color: #c8102e;
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            margin-bottom: 0.7rem;
+            width: fit-content;
+        }
+        .card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.45rem;
+            color: #0f172a;
+        }
+        .card p {
+            font-size: 0.865rem;
+            color: #475569;
+            margin-bottom: 1rem;
+        }
+        .card-footer {
+            border-top: 1px solid #f1f5f9;
+            padding-top: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+        .agency {
+            font-size: 0.78rem;
+            color: #64748b;
+        }
+        .action-link {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #c8102e;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <span>Senin–Jumat: 08:00 – 16:00 WITA</span>
+            <span>(0411) 112 • info@makassarkota.go.id</span>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <div>
+                <div class="brand-title">Kota Makassar</div>
+                <div class="brand-subtitle">Portal Resmi Layanan Publik Pemerintah Kota Makassar</div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <span class="hero-eyebrow">Layanan Publik</span>
+        <h1>Semua Layanan Publik</h1>
+    </section>
+
+    <main class="container">
+        <section class="filter-box">
+            <div class="filter-header">
+                <h2>Filter Berdasarkan Kategori</h2>
+                {% if selected_category %}
+                    <a href="{{ url_for('index') }}" class="btn-reset">✕ Reset Filter</a>
+                {% endif %}
+            </div>
+
+            <div class="category-list">
+                <a href="{{ url_for('index') }}" class="cat-btn {% if not selected_category %}active{% endif %}">
+                    Semua Layanan ({{ total_all }})
+                </a>
+                {% for cat in categories %}
+                    <a href="{{ url_for('index', category=cat) }}"
+                       class="cat-btn {% if selected_category == cat %}active{% endif %}">
+                        {{ cat }}
+                    </a>
+                {% endfor %}
+            </div>
+        </section>
+
+        <div class="status-bar">
+            Menampilkan <strong>{{ services|length }}</strong> layanan
+            {% if selected_category %}
+                pada kategori <strong>"{{ selected_category }}"</strong>
+            {% else %}
+                dari seluruh kategori
+            {% endif %}
+        </div>
+
+        <section class="grid">
+            {% for service in services %}
+                <article class="card">
+                    <div>
+                        <span class="badge">{{ service.category }}</span>
+                        <h3>{{ service.name }}</h3>
+                        <p>{{ service.description }}</p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="agency">{{ service.agency }}</div>
+                        <span class="action-link">Akses Layanan →</span>
+                    </div>
+                </article>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>
