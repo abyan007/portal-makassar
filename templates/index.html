@@ -1,580 +1,1801 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Makassar - Direktori Layanan Publik</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-        body { background-color: #f8fafc; color: #1e293b; line-height: 1.5; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Resmi Pemerintah Kota Makassar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red-primary: #a31616;
+      --red-hover: #881111;
+      --red-soft: #fef2f2;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg-page: #f8fafc;
+      --white: #ffffff;
+    }
 
-        /* Top Bar Merah Khas Pemkot Makassar */
-        .top-bar {
-            background-color: #c8102e;
-            color: #ffffff;
-            font-size: 0.8rem;
-            font-weight: 500;
-            padding: 0.45rem 1.5rem;
-        }
-        .top-bar-inner {
-            max-width: 1260px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* Navbar Putih Bersih */
-        .navbar {
-            background-color: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 1rem 1.5rem;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-        }
-        .navbar-inner {
-            max-width: 1260px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .brand-title {
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: #0f172a;
-            letter-spacing: -0.02em;
-        }
-        .brand-subtitle {
-            font-size: 0.78rem;
-            color: #64748b;
-        }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--slate-900);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            padding: 2.25rem 1rem 1.25rem;
-        }
-        .hero-eyebrow {
-            display: inline-block;
-            color: #c8102e;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            margin-bottom: 0.35rem;
-        }
-        .hero h1 {
-            font-size: 2rem;
-            font-weight: 800;
-            color: #0f172a;
-            letter-spacing: -0.02em;
-        }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-        .container {
-            max-width: 1260px;
-            margin: 0 auto 3rem;
-            padding: 0 1.25rem;
-        }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
 
-        /* Search Box & Most Popular Dropdown (Story 2: PM-12 & PM-14) */
-        .search-wrapper {
-            position: relative;
-            max-width: 720px;
-            margin: 0 auto 1.35rem;
-        }
-        .search-input-box {
-            display: flex;
-            align-items: center;
-            background: #ffffff;
-            border: 2px solid #cbd5e1;
-            border-radius: 999px;
-            padding: 0.55rem 1.15rem;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
-        }
-        .search-input-box:focus-within {
-            border-color: #c8102e;
-            box-shadow: 0 4px 16px rgba(200, 16, 46, 0.14);
-        }
-        .search-icon {
-            color: #64748b;
-            font-size: 1rem;
-            margin-right: 0.65rem;
-            user-select: none;
-        }
-        .search-input {
-            flex: 1;
-            border: none;
-            outline: none;
-            font-size: 0.95rem;
-            color: #0f172a;
-            background: transparent;
-        }
-        .search-input::placeholder {
-            color: #94a3b8;
-        }
-        .clear-search-btn {
-            display: none;
-            border: none;
-            background: #f1f5f9;
-            color: #475569;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            align-items: center;
-            justify-content: center;
-            margin-left: 0.5rem;
-        }
-        .clear-search-btn:hover {
-            background: #fee2e2;
-            color: #c8102e;
-        }
-        .clear-search-btn.visible {
-            display: inline-flex;
-        }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-        /* Dropdown Most Popular */
-        .popular-dropdown {
-            display: none;
-            position: absolute;
-            top: calc(100% + 0.5rem);
-            left: 0;
-            right: 0;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
-            padding: 0.85rem;
-            z-index: 50;
-        }
-        .popular-dropdown.open {
-            display: block;
-        }
-        .popular-title {
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #c8102e;
-            padding: 0 0.5rem 0.5rem;
-            border-bottom: 1px solid #f1f5f9;
-            margin-bottom: 0.4rem;
-        }
-        .popular-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-            text-align: left;
-            background: transparent;
-            border: none;
-            padding: 0.55rem 0.65rem;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.12s ease;
-            gap: 0.75rem;
-        }
-        .popular-item:hover {
-            background: #fff5f5;
-        }
-        .popular-item-name {
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: #0f172a;
-        }
-        .popular-item-cat {
-            font-size: 0.74rem;
-            color: #64748b;
-            white-space: nowrap;
-        }
+    /* ================= TOP UTILITY BAR ================= */
+    .top-bar {
+      background-color: var(--red-primary);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 0;
+    }
 
-        /* Filter Section (Story 1) */
-        .filter-box {
-            background: #ffffff;
-            padding: 1.25rem 1.35rem;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-            margin-bottom: 1.5rem;
-        }
-        .filter-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.9rem;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-        .filter-header h2 {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: #1e293b;
-        }
-        .category-list {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.45rem;
-        }
-        .cat-btn {
-            text-decoration: none;
-            padding: 0.45rem 0.78rem;
-            border-radius: 999px;
-            font-size: 0.8125rem;
-            font-weight: 500;
-            border: 1.5px solid #cbd5e1;
-            color: #334155;
-            background: #ffffff;
-            white-space: nowrap;
-            transition: all 0.15s ease;
-        }
-        .cat-btn:hover {
-            border-color: #c8102e;
-            color: #c8102e;
-            background: #fff5f5;
-        }
-        .cat-btn.active {
-            background: #c8102e;
-            color: #ffffff;
-            border-color: #c8102e;
-            font-weight: 600;
-            box-shadow: 0 2px 6px rgba(200, 16, 46, 0.28);
-        }
-        .btn-reset {
-            text-decoration: none;
-            font-size: 0.82rem;
-            color: #c8102e;
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            padding: 0.35rem 0.85rem;
-            border-radius: 6px;
-            font-weight: 600;
-            transition: background 0.15s ease;
-        }
-        .btn-reset:hover {
-            background: #fee2e2;
-        }
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
 
-        .status-bar {
-            margin-bottom: 1rem;
-            font-size: 0.9rem;
-            color: #475569;
-        }
+    /* ================= MAIN NAVBAR ================= */
+    .navbar {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
 
-        /* Grid Kartu Layanan */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.15rem;
-        }
-        .card {
-            background: #ffffff;
-            padding: 1.35rem;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-        }
-        .card:hover {
-            transform: translateY(-2px);
-            border-color: #fda4af;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
-        }
-        .badge {
-            display: inline-block;
-            background: #fef2f2;
-            color: #c8102e;
-            font-size: 0.74rem;
-            font-weight: 600;
-            padding: 0.25rem 0.65rem;
-            border-radius: 6px;
-            margin-bottom: 0.7rem;
-            width: fit-content;
-        }
-        .card h3 {
-            font-size: 1.05rem;
-            font-weight: 700;
-            margin-bottom: 0.45rem;
-            color: #0f172a;
-        }
-        .card p {
-            font-size: 0.865rem;
-            color: #475569;
-            margin-bottom: 1rem;
-        }
-        .card-footer {
-            border-top: 1px solid #f1f5f9;
-            padding-top: 0.75rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.35rem;
-        }
-        .agency {
-            font-size: 0.78rem;
-            color: #64748b;
-        }
-        .action-link {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #c8102e;
-            text-decoration: none;
-        }
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 20px;
+    }
 
-        /* Empty State (Story 2: PM-13) */
-        .empty-state {
-            display: none;
-            text-align: center;
-            background: #ffffff;
-            border: 1px dashed #cbd5e1;
-            border-radius: 12px;
-            padding: 3rem 1.5rem;
-        }
-        .empty-state.visible {
-            display: block;
-        }
-        .empty-state h3 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 0.4rem;
-        }
-        .empty-state p {
-            font-size: 0.9rem;
-            color: #64748b;
-            margin-bottom: 1.1rem;
-        }
-        .empty-reset-btn {
-            background: #c8102e;
-            color: #ffffff;
-            border: none;
-            padding: 0.55rem 1.1rem;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .empty-reset-btn:hover {
-            background: #a50d26;
-        }
-    </style>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--slate-900);
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 11.5px;
+      color: var(--slate-500);
+      font-weight: 500;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--slate-700);
+      padding: 25px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-item:hover > .nav-link {
+      color: var(--red-primary);
+    }
+
+    .nav-link.active {
+      color: var(--red-primary);
+      font-weight: 600;
+      border-bottom-color: var(--red-primary);
+    }
+
+    .nav-chevron {
+      width: 13px;
+      height: 13px;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-item:hover .nav-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Dropdown Menu (Pemerintahan, Layanan, PPID) */
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% - 2px);
+      left: 0;
+      min-width: 245px;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+      padding: 8px 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: all 0.18s ease;
+      z-index: 120;
+    }
+
+    .dropdown-menu.align-right {
+      left: auto;
+      right: 0;
+    }
+
+    .nav-item:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--slate-700);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--slate-100);
+      color: var(--red-primary);
+    }
+
+    /* ================= PAGE VISIBILITY ================= */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    /* ================= BERANDA: HERO BANNER ================= */
+    .hero-beranda {
+      position: relative;
+      min-height: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      background:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.62) 0%, rgba(15, 23, 42, 0.78) 100%),
+        radial-gradient(circle at 22% 35%, rgba(185, 28, 28, 0.45), transparent 45%),
+        radial-gradient(circle at 75% 40%, rgba(29, 78, 216, 0.48), transparent 50%),
+        linear-gradient(135deg, #0f172a 0%, #1e3a5f 52%, #172554 100%);
+      overflow: hidden;
+      padding: 64px 24px;
+    }
+
+    .hero-beranda-water {
+      position: absolute;
+      inset: 0;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .hero-beranda-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+
+    .hero-kicker-white {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 12px;
+    }
+
+    .hero-beranda h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero-beranda p {
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 620px;
+      margin: 0 auto 28px;
+    }
+
+    .btn-red-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--red-primary);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 13px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-red-cta:hover {
+      background-color: var(--red-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ================= BERANDA SECTIONS ================= */
+    .beranda-section {
+      padding: 56px 0;
+    }
+
+    .beranda-section.white-bg {
+      background-color: var(--white);
+      border-top: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--slate-200);
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .section-header-simple {
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--red-primary);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.25;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--slate-500);
+      margin-top: 4px;
+    }
+
+    .link-red-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--red-primary);
+      background: none;
+      border: none;
+      transition: gap 0.15s ease;
+    }
+
+    .link-red-arrow:hover {
+      gap: 9px;
+    }
+
+    /* 6 Kategori Cards on Beranda */
+    .beranda-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .beranda-cat-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .beranda-cat-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .beranda-cat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--slate-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .beranda-cat-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-bottom: 8px;
+    }
+
+    .beranda-cat-card p {
+      font-size: 13.5px;
+      color: var(--slate-500);
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    /* Sekilas Informasi Kota (4 horizontal cards) */
+    .info-kota-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .info-kota-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .info-kota-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: var(--slate-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .info-kota-card h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .info-kota-card p {
+      font-size: 12px;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    /* Berita Terkini (3 cards) */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .news-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-thumb {
+      height: 210px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .news-thumb.lontara-bg {
+      background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .news-thumb.losari-bg {
+      background: linear-gradient(180deg, #7c2d12 0%, #9d174d 45%, #1e1b4b 100%);
+      color: var(--white);
+    }
+
+    .news-thumb.creative-bg {
+      background: linear-gradient(135deg, #f1f5f9 0%, #fef3c7 100%);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .news-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      margin-bottom: 10px;
+    }
+
+    .news-tag {
+      font-weight: 700;
+      color: var(--red-primary);
+      letter-spacing: 0.5px;
+    }
+
+    .news-date {
+      color: var(--slate-400);
+      font-weight: 500;
+    }
+
+    .news-body h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--slate-900);
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .news-body p {
+      font-size: 13px;
+      color: var(--slate-500);
+      line-height: 1.55;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    /* ================= LAYANAN PUBLIK PAGE ================= */
+    .layanan-hero {
+      text-align: center;
+      padding: 54px 24px 32px;
+    }
+
+    .layanan-hero h1 {
+      font-size: clamp(30px, 4vw, 40px);
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 10px;
+    }
+
+    .layanan-hero p {
+      font-size: 15px;
+      color: var(--slate-500);
+      max-width: 580px;
+      margin: 0 auto 30px;
+    }
+
+    /* Search Box (Tanpa panah merah sesuai arahan) */
+    .search-wrapper {
+      position: relative;
+      max-width: 560px;
+      margin: 0 auto 28px;
+      text-align: left;
+    }
+
+    .search-input-box {
+      display: flex;
+      align-items: center;
+      background: var(--white);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 0 16px;
+      height: 52px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-input-box:focus-within {
+      border-color: var(--red-primary);
+      box-shadow: 0 0 0 3px rgba(163, 22, 22, 0.1);
+    }
+
+    .search-icon {
+      color: var(--slate-400);
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      margin-right: 12px;
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 14.5px;
+      color: var(--slate-900);
+      background: transparent;
+    }
+
+    .search-input::placeholder {
+      color: var(--slate-400);
+    }
+
+    .search-clear-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      color: var(--slate-400);
+      font-size: 18px;
+      border-radius: 50%;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .search-clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .search-clear-btn:hover {
+      background-color: var(--slate-100);
+      color: var(--slate-700);
+    }
+
+    /* LAYANAN POPULER Dropdown (Sesuai gambar Figma) */
+    .popular-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+      overflow: hidden;
+      z-index: 80;
+    }
+
+    .popular-dropdown.visible {
+      display: block;
+    }
+
+    .popular-header {
+      padding: 12px 18px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--slate-500);
+      border-bottom: 1px solid var(--slate-200);
+      background-color: var(--white);
+    }
+
+    .popular-list {
+      list-style: none;
+    }
+
+    .popular-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 18px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .popular-item:hover {
+      background-color: var(--bg-page);
+    }
+
+    .popular-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--slate-800);
+    }
+
+    .popular-trend-icon {
+      color: var(--red-primary);
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .popular-arrow-icon {
+      color: var(--slate-400);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .popular-item:hover .popular-arrow-icon {
+      color: var(--slate-700);
+      transform: translateX(3px);
+    }
+
+    /* Category Pills + Pemisah | untuk Reset Filter (PM-7) */
+    .category-pills {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--white);
+      color: var(--slate-800);
+      border: 1px solid var(--slate-200);
+      border-radius: 999px;
+      padding: 9px 20px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+
+    .cat-pill:hover {
+      border-color: #cbd5e1;
+      background-color: var(--slate-100);
+    }
+
+    .cat-pill.active {
+      background-color: var(--red-primary);
+      color: var(--white);
+      border-color: var(--red-primary);
+    }
+
+    .category-divider {
+      color: #cbd5e1;
+      font-size: 20px;
+      font-weight: 300;
+      line-height: 1;
+      margin: 0 4px;
+      user-select: none;
+    }
+
+    /* Status Count Bar (Tanpa Reset Filter di kanan atas) */
+    .status-bar {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--slate-200);
+      margin-bottom: 28px;
+      font-size: 13.5px;
+      color: var(--slate-500);
+      font-weight: 500;
+    }
+
+    /* Service Cards Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      padding-bottom: 72px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .service-icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--slate-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .service-card p {
+      font-size: 13px;
+      color: var(--slate-500);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .service-access-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--red-primary);
+      background: none;
+      border: none;
+      padding: 0;
+      transition: gap 0.15s ease;
+    }
+
+    .service-access-link:hover {
+      gap: 9px;
+    }
+
+    /* Empty State (Sesuai gambar Figma) */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 56px 24px 84px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-icon-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      color: var(--slate-500);
+    }
+
+    .empty-state h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      font-size: 13.5px;
+      color: var(--slate-500);
+      max-width: 390px;
+      margin: 0 auto 22px;
+      line-height: 1.55;
+    }
+
+    .btn-reset-search {
+      background-color: var(--red-primary);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 11px 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background-color 0.16s ease;
+    }
+
+    .btn-reset-search:hover {
+      background-color: var(--red-hover);
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      background-color: var(--slate-900);
+      color: var(--slate-400);
+      padding: 54px 0 42px;
+      font-size: 13px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1.3fr;
+      gap: 40px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .footer-brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .footer-brand-sub {
+      font-size: 11.5px;
+      color: var(--slate-400);
+    }
+
+    .footer-desc {
+      line-height: 1.65;
+      max-width: 340px;
+    }
+
+    .footer h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--slate-400);
+      font-size: 13px;
+      text-align: left;
+      padding: 0;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--white);
+    }
+
+    .footer-contact {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-contact li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.5;
+    }
+
+    .footer-contact svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--slate-400);
+    }
+
+    /* ================= MODAL DETAIL LAYANAN ================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.visible {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    }
+
+    .modal-badge {
+      display: inline-block;
+      background: var(--red-soft);
+      color: var(--red-primary);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .modal-box h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      font-size: 14px;
+      color: var(--slate-600);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      background: var(--slate-100);
+      color: var(--slate-700);
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1080px) {
+      .nav-menu {
+        display: none;
+      }
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .beranda-cat-grid,
+      .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .info-kota-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .services-grid,
+      .beranda-cat-grid,
+      .news-grid,
+      .info-kota-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .category-divider {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="top-bar">
-        <div class="top-bar-inner">
-            <span>Senin–Jumat: 08:00 – 16:00 WITA</span>
-            <span>(0411) 112 • info@makassarkota.go.id</span>
-        </div>
+
+  <!-- ================= TOP UTILITY BAR ================= -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span>Senin-Jumat: 08:00 - 16:00 WITA</span>
+      <span>(0411) 112 &bull; info@makassarkota.go.id</span>
     </div>
+  </div>
 
-    <nav class="navbar">
-        <div class="navbar-inner">
-            <div>
-                <div class="brand-title">Kota Makassar</div>
-                <div class="brand-subtitle">Portal Resmi Layanan Publik Pemerintah Kota Makassar</div>
-            </div>
+  <!-- ================= MAIN NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand" onclick="navigateTo('beranda', event)">
+        <!-- Lambang Perisai Kota Makassar -->
+        <svg width="36" height="40" viewBox="0 0 36 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 2L32 7V19C32 28.5 25.8 35.4 18 38C10.2 35.4 4 28.5 4 19V7L18 2Z" fill="#B91C1C" stroke="#EAB308" stroke-width="2.2"/>
+          <path d="M18 6L28 9.8V19C28 26.2 23.4 31.5 18 33.8C12.6 31.5 8 26.2 8 19V9.8L18 6Z" fill="#FFFFFF"/>
+          <path d="M10 23C13 21.5 15.5 21.5 18 23C20.5 21.5 23 21.5 26 23V25.5C23.2 29.2 20.6 31.4 18 32.6C15.4 31.4 12.8 29.2 10 25.5V23Z" fill="#1D4ED8"/>
+          <path d="M18 10L23 20H13L18 10Z" fill="#B91C1C"/>
+          <circle cx="18" cy="17.5" r="2" fill="#EAB308"/>
+        </svg>
+        <div>
+          <div class="brand-title">Kota Makassar</div>
+          <div class="brand-subtitle">Portal Resmi Pemerintah Kota Makassar</div>
         </div>
-    </nav>
+      </a>
 
-    <section class="hero">
-        <span class="hero-eyebrow">Layanan Publik</span>
-        <h1>Semua Layanan Publik</h1>
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="/" id="nav-beranda" class="nav-link" onclick="navigateTo('beranda', event)">Beranda</a>
+        </li>
+
+        <!-- Pemerintahan Dropdown (Pajangan sesuai Figma) -->
+        <li class="nav-item">
+          <a href="#pemerintahan" class="nav-link" onclick="event.preventDefault()">
+            Pemerintahan
+            <svg class="nav-chevron" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+            </svg>
+          </a>
+          <div class="dropdown-menu">
+            <a href="#struktur-pimpinan" class="dropdown-item" onclick="event.preventDefault()">Struktur Pimpinan</a>
+            <a href="#opd" class="dropdown-item" onclick="event.preventDefault()">OPD</a>
+            <a href="#visi-misi" class="dropdown-item" onclick="event.preventDefault()">Visi - Misi</a>
+            <a href="#logo-kota" class="dropdown-item" onclick="event.preventDefault()">Logo Kota Makassar</a>
+            <a href="#sejarah-kota" class="dropdown-item" onclick="event.preventDefault()">Sejarah Kota Makassar</a>
+            <a href="#sejarah-pemerintahan" class="dropdown-item" onclick="event.preventDefault()">Sejarah Pemerintahan Kota Makassar</a>
+            <a href="#geografis" class="dropdown-item" onclick="event.preventDefault()">Geografis</a>
+            <a href="#hidrologi" class="dropdown-item" onclick="event.preventDefault()">Hidrologi dan Klimatologi</a>
+            <a href="#ipkd" class="dropdown-item" onclick="event.preventDefault()">IPKD</a>
+          </div>
+        </li>
+
+        <!-- Layanan Dropdown (Interaktif sesuai arahan) -->
+        <li class="nav-item">
+          <a href="/layanan" id="nav-layanan" class="nav-link" onclick="openLayananCategory('Semua Layanan', event)">
+            Layanan
+            <svg class="nav-chevron" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+            </svg>
+          </a>
+          <div class="dropdown-menu">
+            {% for cat in categories %}
+            <button type="button" class="dropdown-item" onclick="openLayananCategory('{{ cat }}', event)">{{ cat }}</button>
+            {% endfor %}
+          </div>
+        </li>
+
+        <!-- Menu Pajangan Lainnya -->
+        <li class="nav-item"><a href="#destinasi" class="nav-link" onclick="event.preventDefault()">Destinasi</a></li>
+        <li class="nav-item"><a href="#informasi-publik" class="nav-link" onclick="event.preventDefault()">Informasi Publik</a></li>
+        <li class="nav-item"><a href="#event" class="nav-link" onclick="event.preventDefault()">Event</a></li>
+        <li class="nav-item"><a href="#berita" class="nav-link" onclick="event.preventDefault()">Berita</a></li>
+        <li class="nav-item"><a href="#hut-419" class="nav-link" onclick="event.preventDefault()">HUT-419</a></li>
+        <li class="nav-item"><a href="#kontak" class="nav-link" onclick="event.preventDefault()">Kontak</a></li>
+        <li class="nav-item">
+          <a href="#ppid" class="nav-link" onclick="event.preventDefault()">
+            PPID
+            <svg class="nav-chevron" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+            </svg>
+          </a>
+          <div class="dropdown-menu align-right">
+            <a href="#profil-ppid" class="dropdown-item" onclick="event.preventDefault()">Profil PPID</a>
+            <a href="#daftar-informasi" class="dropdown-item" onclick="event.preventDefault()">Daftar Informasi Publik</a>
+            <a href="#permohonan-informasi" class="dropdown-item" onclick="event.preventDefault()">Permohonan Informasi</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- =================================================================== -->
+  <!-- HALAMAN 1: BERANDA                                                  -->
+  <!-- =================================================================== -->
+  <main id="page-beranda" class="page-view">
+    <!-- Hero Banner -->
+    <section class="hero-beranda">
+      <svg class="hero-beranda-water" viewBox="0 0 1440 420" preserveAspectRatio="none">
+        <path d="M0,260 C320,210 520,310 880,250 C1140,210 1320,270 1440,245 L1440,420 L0,420 Z" fill="#38bdf8"/>
+        <path d="M0,310 C380,350 740,260 1120,320 C1280,340 1380,310 1440,300 L1440,420 L0,420 Z" fill="#0284c7"/>
+      </svg>
+      <div class="hero-beranda-content">
+        <div class="hero-kicker-white">PEMERINTAH KOTA MAKASSAR</div>
+        <h1>Selamat Datang di Portal Kota Makassar</h1>
+        <p>Akses informasi dan layanan publik Pemerintah Kota Makassar dengan mudah dalam satu portal.</p>
+        <button type="button" class="btn-red-cta" onclick="openLayananCategory('Semua Layanan', event)">
+          Akses Layanan Publik &rarr;
+        </button>
+      </div>
     </section>
 
-    <main class="container">
-        <!-- Kotak Pencarian Instan & Most Popular (Story 2) -->
+    <!-- Kategori Layanan Publik -->
+    <section class="beranda-section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="section-kicker">LAYANAN DIGITAL TERPADU</div>
+            <h2 class="section-title">Kategori Layanan Publik</h2>
+            <p class="section-subtitle">Pilih kategori layanan resmi Pemerintah Kota Makassar sesuai kebutuhan Anda.</p>
+          </div>
+          <button type="button" class="link-red-arrow" onclick="openLayananCategory('Semua Layanan', event)">
+            Lihat Semua Layanan &rarr;
+          </button>
+        </div>
+
+        <div class="beranda-cat-grid">
+          <!-- Kependudukan -->
+          <div class="beranda-cat-card" onclick="openLayananCategory('Kependudukan', event)">
+            <div>
+              <div class="beranda-cat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/>
+                  <circle cx="9" cy="10" r="2"/>
+                  <path d="M15 8h2M15 12h2M7 16h10"/>
+                </svg>
+              </div>
+              <h3>Kependudukan</h3>
+              <p>Pengurusan KTP elektronik, kartu keluarga, akta kelahiran, dan administrasi catatan sipil daring.</p>
+            </div>
+            <span class="link-red-arrow">Jelajahi Kategori &rarr;</span>
+          </div>
+
+          <!-- Perizinan -->
+          <div class="beranda-cat-card" onclick="openLayananCategory('Perizinan', event)">
+            <div>
+              <div class="beranda-cat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </div>
+              <h3>Perizinan</h3>
+              <p>Layanan perizinan berusaha dan non-berusaha terpadu melalui Mall Pelayanan Publik dan SolataBoss.</p>
+            </div>
+            <span class="link-red-arrow">Jelajahi Kategori &rarr;</span>
+          </div>
+
+          <!-- Kesehatan & Keselamatan -->
+          <div class="beranda-cat-card" onclick="openLayananCategory('Kesehatan', event)">
+            <div>
+              <div class="beranda-cat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M12 8v8M8 12h8"/>
+                </svg>
+              </div>
+              <h3>Kesehatan &amp; Keselamatan</h3>
+              <p>Pemantauan cuaca dan kualitas udara, layanan SALAMA, serta informasi keselamatan warga kota.</p>
+            </div>
+            <span class="link-red-arrow">Jelajahi Kategori &rarr;</span>
+          </div>
+
+          <!-- Pendidikan -->
+          <div class="beranda-cat-card" onclick="openLayananCategory('Pendidikan', event)">
+            <div>
+              <div class="beranda-cat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="2">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+              </div>
+              <h3>Pendidikan</h3>
+              <p>Sistem pendaftaran murid baru (SPMB), fasilitas Makassar Creative Hub, dan pengembangan talenta muda.</p>
+            </div>
+            <span class="link-red-arrow">Jelajahi Kategori &rarr;</span>
+          </div>
+
+          <!-- Sosial -->
+          <div class="beranda-cat-card" onclick="openLayananCategory('Sosial', event)">
+            <div>
+              <div class="beranda-cat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </div>
+              <h3>Sosial</h3>
+              <p>Program bantuan sosial Perlinsos, informasi lowongan kerja Disnaker, dan pantauan harga komoditas pangan.</p>
+            </div>
+            <span class="link-red-arrow">Jelajahi Kategori &rarr;</span>
+          </div>
+
+          <!-- Layanan Umum -->
+          <div class="beranda-cat-card" onclick="openLayananCategory('Layanan Umum', event)">
+            <div>
+              <div class="beranda-cat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7" rx="1"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1"/>
+                  <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+              </div>
+              <h3>Layanan Umum</h3>
+              <p>Aplikasi Lontara+, portal PPID, Satu Data Kota Makassar, pengaduan SP4N Lapor, dan utilitas perkotaan.</p>
+            </div>
+            <span class="link-red-arrow">Jelajahi Kategori &rarr;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sekilas Informasi Pemerintah Kota (Pajangan) -->
+    <section class="beranda-section white-bg">
+      <div class="container">
+        <div class="section-header-simple">
+          <div class="section-kicker">INFORMASI KOTA</div>
+          <h2 class="section-title">Sekilas Informasi Pemerintah Kota</h2>
+        </div>
+
+        <div class="info-kota-grid">
+          <div class="info-kota-card">
+            <div class="info-kota-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Jam Pelayanan</h4>
+              <p>Senin–Jumat, 08:00–16:00 WITA</p>
+            </div>
+          </div>
+
+          <div class="info-kota-card">
+            <div class="info-kota-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2">
+                <path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Panggilan Darurat</h4>
+              <p>Layanan 24 Jam (0411) 112</p>
+            </div>
+          </div>
+
+          <div class="info-kota-card">
+            <div class="info-kota-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="2">
+                <rect x="4" y="2" width="16" height="20" rx="2"/>
+                <path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Balai Kota Makassar</h4>
+              <p>Jl. Jend. Ahmad Yani No. 2</p>
+            </div>
+          </div>
+
+          <div class="info-kota-card">
+            <div class="info-kota-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Kanal Pengaduan</h4>
+              <p>SP4N Lapor &amp; Lontara+</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Berita Terkini (Pajangan) -->
+    <section class="beranda-section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="section-kicker">KABAR MAKASSAR</div>
+            <h2 class="section-title">Berita Terkini</h2>
+          </div>
+          <a href="#berita-semua" class="link-red-arrow" onclick="event.preventDefault()">
+            Lihat Semua Berita &rarr;
+          </a>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card">
+            <div class="news-thumb lontara-bg">
+              <div style="font-size:11px;font-weight:700;color:#475569;">PEMERINTAH KOTA MAKASSAR</div>
+              <div>
+                <div style="font-size:20px;font-weight:800;color:#0f172a;margin-bottom:4px;">lontara<span style="color:#16a34a;">+</span></div>
+                <div style="font-size:15px;font-weight:700;color:#1e293b;">Kembali Bawa Makassar Raih Penghargaan</div>
+              </div>
+            </div>
+            <div class="news-body">
+              <div class="news-meta">
+                <span class="news-tag">PELAYANAN PUBLIK</span>
+                <span class="news-date">6 Des 2026</span>
+              </div>
+              <h3>Integrasi 19 Layanan Digital Melalui Aplikasi Lontara+</h3>
+              <p>Pemerintah Kota Makassar mempercepat akses administrasi kependudukan dan perizinan dalam satu portal terpadu.</p>
+              <a href="#berita-1" class="link-red-arrow" onclick="event.preventDefault()">Baca Selengkapnya &rarr;</a>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <div class="news-thumb losari-bg">
+              <div style="font-size:11px;font-weight:700;opacity:0.85;">KAWASAN PESISIR</div>
+              <div style="text-align:center;font-size:18px;font-weight:800;letter-spacing:2px;">PANTAI LOSARI</div>
+            </div>
+            <div class="news-body">
+              <div class="news-meta">
+                <span class="news-tag">TATA KOTA</span>
+                <span class="news-date">6 Des 2026</span>
+              </div>
+              <h3>Penataan Ruang Terbuka Hijau dan Kawasan Pesisir Losari</h3>
+              <p>Pengembangan jalur pedestrian ramah warga dan fasilitas publik berstandar lingkungan di pusat kota.</p>
+              <a href="#berita-2" class="link-red-arrow" onclick="event.preventDefault()">Baca Selengkapnya &rarr;</a>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <div class="news-thumb creative-bg">
+              <div style="font-size:11px;font-weight:700;color:#475569;">PEMERINTAH KOTA MAKASSAR</div>
+              <div>
+                <div style="font-size:19px;font-weight:800;color:#0f172a;line-height:1.2;">Makassar Creative Hub</div>
+                <div style="font-size:13px;font-weight:600;color:#475569;margin-top:4px;">Wadah Anak Muda Siap Kerja</div>
+              </div>
+            </div>
+            <div class="news-body">
+              <div class="news-meta">
+                <span class="news-tag">EKONOMI KREATIF</span>
+                <span class="news-date">4 Des 2026</span>
+              </div>
+              <h3>Dukungan Pembiayaan dan Pelatihan UMKM Makassar Creative Hub</h3>
+              <p>Program pendampingan usaha muda dan fasilitas perizinan non-berusaha dibuka sepanjang tahun ini.</p>
+              <a href="#berita-3" class="link-red-arrow" onclick="event.preventDefault()">Baca Selengkapnya &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- HALAMAN 2: LAYANAN PUBLIK                                           -->
+  <!-- =================================================================== -->
+  <main id="page-layanan" class="page-view">
+    <section class="layanan-hero">
+      <div class="container">
+        <div class="section-kicker">DIREKTORI RESMI KOTA MAKASSAR</div>
+        <h1>Layanan Publik</h1>
+        <p>Akses langsung berbagai layanan digital resmi Pemerintah Kota Makassar dalam satu direktori terpadu.</p>
+
+        <!-- Search Input Box (Tanpa panah merah) -->
         <div class="search-wrapper" id="searchWrapper">
-            <div class="search-input-box">
-                <span class="search-icon">🔍</span>
-                <input
-                    type="text"
-                    id="searchInput"
-                    class="search-input"
-                    value="{{ search_query }}"
-                    placeholder="Cari layanan publik (contoh: KTP, polusi, bansos, lampu jalan mati)..."
-                    autocomplete="off"
-                >
-                <button type="button" id="clearSearchBtn" class="clear-search-btn" title="Hapus kata kunci">✕</button>
-            </div>
+          <div class="search-input-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Cari layanan publik..."
+              autocomplete="off"
+            />
+            <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Hapus pencarian">&times;</button>
+          </div>
 
-            <div class="popular-dropdown" id="popularDropdown">
-                <div class="popular-title">★ Most Popular</div>
-                {% for pop in popular_services %}
-                    <button type="button" class="popular-item" data-service-name="{{ pop.name }}">
-                        <span class="popular-item-name">{{ pop.name }}</span>
-                        <span class="popular-item-cat">{{ pop.category }}</span>
-                    </button>
-                {% endfor %}
-            </div>
+          <!-- Dropdown LAYANAN POPULER (Persis sesuai gambar Figma) -->
+          <div class="popular-dropdown" id="popularDropdown">
+            <div class="popular-header">LAYANAN POPULER</div>
+            <ul class="popular-list">
+              {% for pop in popular_services %}
+              <li class="popular-item" onclick="selectPopularService('{{ pop.name }}')">
+                <span class="popular-item-left">
+                  <svg class="popular-trend-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                    <polyline points="17 6 23 6 23 12"/>
+                  </svg>
+                  <span>{{ pop.name }}</span>
+                </span>
+                <svg class="popular-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
         </div>
 
-        <!-- Filter Kategori (Story 1) -->
-        <section class="filter-box">
-            <div class="filter-header">
-                <h2>Filter Berdasarkan Kategori</h2>
-                {% if selected_category %}
-                    <a href="{{ url_for('index') }}" class="btn-reset">✕ Reset Filter</a>
-                {% endif %}
-            </div>
-
-            <div class="category-list">
-                <a href="{{ url_for('index') }}" class="cat-btn {% if not selected_category %}active{% endif %}">
-                    Semua Layanan ({{ total_all }})
-                </a>
-                {% for cat in categories %}
-                    <a href="{{ url_for('index', category=cat) }}"
-                       class="cat-btn {% if selected_category == cat %}active{% endif %}">
-                        {{ cat }}
-                    </a>
-                {% endfor %}
-            </div>
-        </section>
-
-        <div class="status-bar" id="statusBar">
-            Menampilkan <strong id="visibleCount">{{ services|length }}</strong> layanan
-            {% if selected_category %}
-                pada kategori <strong>"{{ selected_category }}"</strong>
-            {% else %}
-                dari seluruh kategori
+        <!-- Filter Kategori Pills (⊞ Semua Layanan | 6 Kategori) -->
+        <div class="category-pills" id="categoryPills">
+          {% for cat in categories %}
+          <button
+            type="button"
+            class="cat-pill {% if cat == 'Semua Layanan' %}active{% endif %}"
+            data-category="{{ cat }}"
+            onclick="handleCategoryClick('{{ cat }}')"
+          >
+            {% if cat == 'Semua Layanan' %}
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="2" y="2" width="12" height="12" rx="2"/>
+              <line x1="8" y1="2" x2="8" y2="14"/>
+              <line x1="2" y1="8" x2="14" y2="8"/>
+            </svg>
             {% endif %}
-            <span id="keywordIndicator"></span>
+            <span>{{ cat }}</span>
+          </button>
+          {% if cat == 'Semua Layanan' %}
+          <span class="category-divider" aria-hidden="true">|</span>
+          {% endif %}
+          {% endfor %}
         </div>
+      </div>
+    </section>
 
-        <!-- Grid Kartu Layanan (Pencarian hanya berdasarkan judul & kata kunci) -->
-        <section class="grid" id="servicesGrid">
-            {% for service in services %}
-                <article class="card service-card"
-                         data-name="{{ service.name }}"
-                         data-keywords="{{ service.keywords }}">
-                    <div>
-                        <span class="badge">{{ service.category }}</span>
-                        <h3>{{ service.name }}</h3>
-                        <p>{{ service.description }}</p>
-                    </div>
-                    <div class="card-footer">
-                        <div class="agency">{{ service.agency }}</div>
-                        <span class="action-link">Akses Layanan →</span>
-                    </div>
-                </article>
-            {% endfor %}
-        </section>
+    <section class="container">
+      <!-- Status Bar (Tanpa Reset Filter di kanan atas) -->
+      <div class="status-bar" id="statusBarText">Menampilkan 19 layanan</div>
 
-        <!-- Empty State (PM-13) -->
-        <div class="empty-state {% if services|length == 0 %}visible{% endif %}" id="emptyState">
-            <h3>Layanan tidak ditemukan</h3>
-            <p id="emptyMessage">Tidak ada layanan publik yang sesuai dengan kata kunci pencarian Anda.</p>
-            <button type="button" class="empty-reset-btn" id="emptyResetBtn">Reset Pencarian</button>
+      <!-- Grid Kartu Layanan -->
+      <div class="services-grid" id="servicesGrid"></div>
+
+      <!-- Search Empty State (Sesuai gambar Figma) -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon-circle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            <line x1="8.5" y1="8.5" x2="13.5" y2="13.5"/>
+            <line x1="13.5" y1="8.5" x2="8.5" y2="13.5"/>
+          </svg>
         </div>
-    </main>
+        <h3>Layanan tidak ditemukan</h3>
+        <p>Coba gunakan kata kunci lain atau reset pencarian untuk melihat semua layanan.</p>
+        <button type="button" class="btn-reset-search" onclick="resetSearchToAll()">Reset Pencarian</button>
+      </div>
+    </section>
+  </main>
 
-    <script>
-        const searchInput = document.getElementById("searchInput");
-        const clearSearchBtn = document.getElementById("clearSearchBtn");
-        const popularDropdown = document.getElementById("popularDropdown");
-        const searchWrapper = document.getElementById("searchWrapper");
-        const serviceCards = Array.from(document.querySelectorAll(".service-card"));
-        const visibleCountEl = document.getElementById("visibleCount");
-        const keywordIndicator = document.getElementById("keywordIndicator");
-        const emptyState = document.getElementById("emptyState");
-        const emptyMessage = document.getElementById("emptyMessage");
-        const emptyResetBtn = document.getElementById("emptyResetBtn");
+  <!-- ================= GLOBAL FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg width="34" height="38" viewBox="0 0 36 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 2L32 7V19C32 28.5 25.8 35.4 18 38C10.2 35.4 4 28.5 4 19V7L18 2Z" fill="#B91C1C" stroke="#EAB308" stroke-width="2.2"/>
+            <path d="M18 6L28 9.8V19C28 26.2 23.4 31.5 18 33.8C12.6 31.5 8 26.2 8 19V9.8L18 6Z" fill="#FFFFFF"/>
+            <path d="M10 23C13 21.5 15.5 21.5 18 23C20.5 21.5 23 21.5 26 23V25.5C23.2 29.2 20.6 31.4 18 32.6C15.4 31.4 12.8 29.2 10 25.5V23Z" fill="#1D4ED8"/>
+            <path d="M18 10L23 20H13L18 10Z" fill="#B91C1C"/>
+            <circle cx="18" cy="17.5" r="2" fill="#EAB308"/>
+          </svg>
+          <div>
+            <div class="footer-brand-title">Pemerintah Kota Makassar</div>
+            <div class="footer-brand-sub">makassarkota.go.id</div>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Portal Resmi Pemerintah Kota Makassar. Menyajikan informasi publik, layanan daring, dan transparansi data daerah.
+        </p>
+      </div>
 
-        function matchesWordPrefix(terms, query) {
-            if (!query) return true;
-            const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-            const regex = new RegExp(`(?:^|[\\s,/+()-])${escaped}`, "i");
-            return terms.some((term) => regex.test(term));
+      <div>
+        <h4>Tautan Cepat</h4>
+        <ul class="footer-links">
+          <li><button type="button" onclick="navigateTo('beranda', event)">Beranda</button></li>
+          <li><button type="button" onclick="openLayananCategory('Semua Layanan', event)">Layanan Publik</button></li>
+          <li><a href="#informasi-publik-footer" onclick="event.preventDefault()">Informasi Publik</a></li>
+          <li><a href="#berita-footer" onclick="event.preventDefault()">Berita</a></li>
+          <li><a href="#ppid-footer" onclick="event.preventDefault()">PPID Kota Makassar</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Hubungi Kami</h4>
+        <ul class="footer-contact">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Jl. Jenderal Ahmad Yani No. 2, Bulo Gading, Kec. Ujung Pandang, Kota Makassar, Sulawesi Selatan 90171</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>(0411) 112</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <span>info@makassarkota.go.id</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>Senin–Jumat: 08:00–16:00 WITA</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL PREVIEW LAYANAN ================= -->
+  <div class="modal-backdrop" id="serviceModal" onclick="closeModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <span class="modal-badge" id="modalCategory">Kategori</span>
+      <h3 id="modalTitle">Nama Layanan</h3>
+      <p id="modalDesc">Deskripsi layanan.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeModal()">Tutup</button>
+        <button type="button" class="btn-reset-search" onclick="closeModal()">Buka Portal Layanan &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DATA & JAVASCRIPT LOGIC ================= -->
+  <script id="services-data" type="text/plain">{{ services | tojson }}</script>
+  <script>
+    const ALL_SERVICES = JSON.parse(document.getElementById("services-data").textContent);
+    let currentPage = "{{ initial_page }}";
+    let selectedCategory = "Semua Layanan"; // Menyimpan kategori pilihan pengguna sebelum mengetik
+
+    const pageBeranda = document.getElementById("page-beranda");
+    const pageLayanan = document.getElementById("page-layanan");
+    const navBeranda = document.getElementById("nav-beranda");
+    const navLayanan = document.getElementById("nav-layanan");
+
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const popularDropdown = document.getElementById("popularDropdown");
+    const searchWrapper = document.getElementById("searchWrapper");
+    const servicesGrid = document.getElementById("servicesGrid");
+    const statusBarText = document.getElementById("statusBarText");
+    const emptyState = document.getElementById("emptyState");
+
+    function getServiceIconSvg(iconType, color) {
+      const icons = {
+        weather: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`,
+        dukcapil: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+        pangan: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
+        sampah: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>`,
+        jobfair: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`,
+        bus: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><circle cx="16" cy="18" r="2"/></svg>`,
+        jdih: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+        lontara: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>`,
+        salama: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8M8 12h8"/></svg>`,
+        spmb: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+      };
+      return icons[iconType] || `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 12h6M12 9v6"/></svg>`;
+    }
+
+    function navigateTo(page, event) {
+      if (event) event.preventDefault();
+      currentPage = page;
+
+      if (page === "beranda") {
+        pageBeranda.classList.add("active");
+        pageLayanan.classList.remove("active");
+        navBeranda.classList.add("active");
+        navLayanan.classList.remove("active");
+        window.history.pushState({}, "", "/");
+      } else {
+        pageBeranda.classList.remove("active");
+        pageLayanan.classList.add("active");
+        navBeranda.classList.remove("active");
+        navLayanan.classList.add("active");
+        window.history.pushState({}, "", "/layanan");
+        renderServices();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openLayananCategory(category, event) {
+      if (event) event.preventDefault();
+      selectedCategory = category;
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      popularDropdown.classList.remove("visible");
+      navigateTo("layanan");
+    }
+
+    function setVisualActivePill(categoryName) {
+      document.querySelectorAll(".cat-pill").forEach((btn) => {
+        if (btn.dataset.category === categoryName) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
         }
+      });
+    }
 
-        function updateSearchResults() {
-            const rawQuery = searchInput.value;
-            const query = rawQuery.trim();
+    function handleCategoryClick(category) {
+      selectedCategory = category;
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      popularDropdown.classList.remove("visible");
+      renderServices();
+    }
 
-            if (rawQuery.length > 0) {
-                clearSearchBtn.classList.add("visible");
-                popularDropdown.classList.remove("open");
-            } else {
-                clearSearchBtn.classList.remove("visible");
-            }
+    function selectPopularService(serviceName) {
+      searchInput.value = serviceName;
+      popularDropdown.classList.remove("visible");
+      clearSearchBtn.classList.add("visible");
+      renderServices();
+    }
 
-            let matchCount = 0;
-            serviceCards.forEach((card) => {
-                const serviceName = card.getAttribute("data-name") || "";
-                const rawKeywords = card.getAttribute("data-keywords") || "";
-                const terms = [
-                    serviceName,
-                    ...rawKeywords.split(",").map((kw) => kw.trim()).filter(Boolean)
-                ];
+    // Tombol Reset Pencarian pada Empty State kembali ke Semua Layanan
+    function resetSearchToAll() {
+      selectedCategory = "Semua Layanan";
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      popularDropdown.classList.remove("visible");
+      renderServices();
+    }
 
-                const isMatch = matchesWordPrefix(terms, query);
-                card.style.display = isMatch ? "flex" : "none";
-                if (isMatch) matchCount++;
-            });
+    function matchesWordPrefix(service, query) {
+      const normalizedQuery = query.trim().toLowerCase();
+      if (!normalizedQuery) return true;
 
-            visibleCountEl.textContent = matchCount;
+      const targets = [service.name, ...(service.keywords || [])];
+      return targets.some((text) => {
+        const lowerText = text.toLowerCase();
+        if (lowerText.startsWith(normalizedQuery)) return true;
+        const words = lowerText.split(/[\s\-&+/()]+/);
+        return words.some((word) => word.startsWith(normalizedQuery));
+      });
+    }
 
-            if (query !== "") {
-                keywordIndicator.innerHTML = ` untuk kata kunci <strong>"${query}"</strong>`;
-            } else {
-                keywordIndicator.innerHTML = "";
-            }
+    function renderServices() {
+      const rawQuery = searchInput.value;
+      const trimmedQuery = rawQuery.trim();
+      const isSearching = trimmedQuery.length > 0;
 
-            if (matchCount === 0) {
-                emptyState.classList.add("visible");
-                emptyMessage.textContent = `Tidak ada layanan publik yang sesuai dengan kata kunci "${query}".`;
-            } else {
-                emptyState.classList.remove("visible");
-            }
+      // Jika sedang mencari, kategori visual pindah ke "Semua Layanan" & cari secara global.
+      // Jika huruf dihapus semua (trimmedQuery === ""), otomatis kembali ke selectedCategory sebelumnya!
+      const effectiveCategory = isSearching ? "Semua Layanan" : selectedCategory;
+      setVisualActivePill(effectiveCategory);
+
+      const filtered = ALL_SERVICES.filter((service) => {
+        if (isSearching) {
+          return matchesWordPrefix(service, trimmedQuery);
         }
+        if (effectiveCategory === "Semua Layanan") return true;
+        return service.category === effectiveCategory;
+      });
 
-        searchInput.addEventListener("focus", () => {
-            if (searchInput.value.trim() === "") {
-                popularDropdown.classList.add("open");
-            }
-        });
+      if (isSearching) {
+        statusBarText.textContent = `Menampilkan ${filtered.length} dari ${ALL_SERVICES.length} layanan`;
+      } else {
+        statusBarText.textContent = `Menampilkan ${filtered.length} layanan`;
+      }
 
-        searchInput.addEventListener("input", () => {
-            updateSearchResults();
-            if (searchInput.value.trim() === "" && document.activeElement === searchInput) {
-                popularDropdown.classList.add("open");
-            }
-        });
+      if (filtered.length === 0) {
+        servicesGrid.innerHTML = "";
+        servicesGrid.style.display = "none";
+        emptyState.classList.add("visible");
+      } else {
+        emptyState.classList.remove("visible");
+        servicesGrid.style.display = "grid";
+        servicesGrid.innerHTML = filtered
+          .map(
+            (service) => `
+            <div class="service-card">
+              <div>
+                <div class="service-icon-circle">
+                  ${getServiceIconSvg(service.icon, service.icon_color)}
+                </div>
+                <h3>${service.name}</h3>
+                <p>${service.description}</p>
+              </div>
+              <button type="button" class="service-access-link" onclick="openServiceModal(${service.id})">
+                Akses Layanan &rarr;
+              </button>
+            </div>
+          `
+          )
+          .join("");
+      }
+    }
 
-        document.querySelectorAll(".popular-item").forEach((btn) => {
-            btn.addEventListener("click", () => {
-                searchInput.value = btn.getAttribute("data-service-name");
-                popularDropdown.classList.remove("open");
-                updateSearchResults();
-            });
-        });
+    function openServiceModal(serviceId) {
+      const service = ALL_SERVICES.find((s) => s.id === serviceId);
+      if (!service) return;
+      document.getElementById("modalCategory").textContent = service.category;
+      document.getElementById("modalTitle").textContent = service.name;
+      document.getElementById("modalDesc").textContent = service.description + " — Portal digital resmi Pemerintah Kota Makassar.";
+      document.getElementById("serviceModal").classList.add("visible");
+    }
 
-        function clearSearch() {
-            searchInput.value = "";
-            updateSearchResults();
-            searchInput.focus();
-            popularDropdown.classList.add("open");
-        }
+    function closeModal(event) {
+      if (!event || event.target.id === "serviceModal") {
+        document.getElementById("serviceModal").classList.remove("visible");
+      }
+    }
 
-        clearSearchBtn.addEventListener("click", clearSearch);
-        emptyResetBtn.addEventListener("click", () => {
-            searchInput.value = "";
-            popularDropdown.classList.remove("open");
-            updateSearchResults();
-        });
+    // Event Listeners Pencarian Real-time & Layanan Populer
+    searchInput.addEventListener("focus", () => {
+      if (searchInput.value.trim() === "") {
+        popularDropdown.classList.add("visible");
+      }
+    });
 
-        document.addEventListener("click", (event) => {
-            if (!searchWrapper.contains(event.target)) {
-                popularDropdown.classList.remove("open");
-            }
-        });
+    searchInput.addEventListener("input", () => {
+      const val = searchInput.value;
+      if (val.trim().length > 0) {
+        popularDropdown.classList.remove("visible");
+        clearSearchBtn.classList.add("visible");
+      } else {
+        clearSearchBtn.classList.remove("visible");
+        popularDropdown.classList.add("visible");
+      }
+      renderServices();
+    });
 
-        updateSearchResults();
-    </script>
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      popularDropdown.classList.add("visible");
+      searchInput.focus();
+      renderServices();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!searchWrapper.contains(e.target)) {
+        popularDropdown.classList.remove("visible");
+      }
+    });
+
+    // Inisialisasi halaman awal
+    navigateTo(currentPage);
+  </script>
 </body>
 </html>
